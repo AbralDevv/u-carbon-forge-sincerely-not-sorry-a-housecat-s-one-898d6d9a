@@ -5,6 +5,8 @@ import path from "node:path";
 // Skeleton kept: territorial-landlord, unapologetic cat, one concrete cat detail.
 // Changed move: building-condemnation verdict (not squatter eviction).
 // Punch: "declared the keyboard uninhabitable" — administrative frame flips the sentence.
+// Punch carrier: the verdict "declared the keyboard uninhabitable" is the joke — it closes
+// on an administrative condemnation, so the cat never offers a repair and the last words land.
 const line =
   "I apologise for the coffee on your keyboard, but your cup claimed my sunny throne, so I declared the keyboard uninhabitable.";
 
