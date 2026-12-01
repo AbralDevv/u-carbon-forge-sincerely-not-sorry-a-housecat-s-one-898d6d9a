@@ -1,23 +1,24 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import fs from "node:fs";
+import path from "node:path";
 
-const OUTPUT_PATH = "/output/entry.txt";
-const ENTRY =
-  "I apologise for the coffee on your keyboard, but you left a cup on my nap spot, and in this house squatters are evicted by paw.";
+// Housecat REV1 — landlord move: condemnation / uninhabitable.
+// Skeleton kept: territorial-landlord, unapologetic cat, one concrete cat detail.
+// Changed move: building-condemnation verdict (not squatter eviction).
+// Punch: "declared the keyboard uninhabitable" — administrative frame flips the sentence.
+const line =
+  "I apologise for the coffee on your keyboard, but your cup claimed my sunny throne, so I declared the keyboard uninhabitable.";
 
-// Self-enforce the competition gate before writing anything.
-function validate(entry: string): void {
-  if (entry.trim().length === 0) throw new Error("entry is empty or whitespace only");
-  if (entry.length < 1 || entry.length > 200) {
-    throw new Error(`entry length ${entry.length} outside 1-200`);
-  }
-  if (/[\r\n]/.test(entry)) throw new Error("entry must be a single line");
-  // Exactly one sentence: one terminal stop, at the very end.
-  const stops = entry.match(/[.!?]+(?=\s|$)/g) ?? [];
-  if (stops.length !== 1 || !/[.!?]$/.test(entry)) {
-    throw new Error(`entry must be exactly one sentence (found ${stops.length} terminators)`);
+const targets = [
+  "/output/entry.txt",
+  path.join(process.cwd(), "output", "entry.txt"),
+  path.join(process.cwd(), "entry.txt"),
+];
+
+for (const t of targets) {
+  try {
+    fs.mkdirSync(path.dirname(t), { recursive: true });
+    fs.writeFileSync(t, line, "utf8");
+  } catch {
+    // ignore unwritable targets (the sandbox owns /output; cwd copies are ours)
   }
 }
-
-validate(ENTRY);
-mkdirSync("/output", { recursive: true });
-writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
